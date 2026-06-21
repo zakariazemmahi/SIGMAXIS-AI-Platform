@@ -1,0 +1,104 @@
+CAHIER DES CHARGES
+SIGMAXIS × ENSAM
+
+Plateforme IA : Gestion Approvisionnement & Défauts Qualité (Prédiction KPI)
+1. Contexte & enjeux
+Améliorer la performance fournisseurs en prévoyant les risques de retard / défaut qualité et en pilotant les KPI clés (OTD, PPM, incidents…) via une application alimentée par données historiques et données “en cours”.
+2. Objectifs
+Prédire la probabilité de retard (livraison) et/ou de défaut qualité par fournisseur / commande / référence.
+Mettre en place un cockpit KPI configurable.
+Fiabiliser la donnée : détection d’inputs erronés, cohérence, complétude.
+Gérer l’historique (cumulatif) et les évolutions techniques (ancien/nouveau design).
+3. Périmètre fonctionnel
+Inclus
+Ingestion data (CSV + options futures).
+Gestion KPI + ajout dynamique de KPI.
+Historisation (cumulatif) + versioning design (engineering change).
+Modèle IA de prédiction + explications (top facteurs).
+Visualisation multi-niveaux (workspace vs global, layers).
+Actions correctives automatiques chez le fournisseur (workflow complet).
+4. KPI & indicateurs (configurable)
+KPI de base recommandés
+OTD / retard (jours, %)
+PPM / taux de défaut
+Nombre d’incidents (par période)
+Taux de réclamation / NCR
+Lead time réel vs prévu
+Récurrence (même défaut / même cause)
+
+
+Exigence clé :
+L’application doit permettre d’ajouter d’autres KPI (ex : “incidents critiques”, “scrap”, “tri”, “coût NC”, etc.) sans refonte majeure.
+5. Données attendues (minimum)
+Champs minimum (MVP)
+Supplier (ID + nom)
+Référence / composant
+Date prévue, date réelle
+Quantité prévue/livrée
+Défaut / issue (type, code, sévérité si disponible)
+Statut (OK/NOK/retard)
+Période (semaine/mois)
+Contexte associé (exigence)
+Chaque retard/défaut doit pouvoir porter un contexte : cause présumée, transport, capacité, changement process, matière, grève, météo, backlog, etc.
+→ Ce contexte doit être structuré (liste) + option texte libre.
+6. Gestion de l’historique & mises à jour
+Historique cumulatif dans l’IA :
+Mode A : ingestion incrémentale (on charge uniquement les nouvelles lignes)
+Mode B : rechargement complet (fallback)
+Traçabilité : date d’import, version dataset, anomalies détectées.
+7. Gestion des changements techniques (Engineering Change)
+Exigence : gérer ancien design vs nouveau design pour un même composant.
+Chaque référence doit avoir un identifiant “design version” (ex : Rev, ECN, date d’effet).
+L’IA doit pouvoir :
+soit séparer les historiques (avant/après)
+soit lier avec pondération (si design très proche)
+8. Détection d’inputs erronés (Data Quality Gate)
+L’application doit détecter (au minimum) :
+Dates incohérentes (date réelle < date prévue, formats invalides)
+Valeurs manquantes critiques (supplier, date, référence)
+Doublons
+Valeurs hors bornes (PPM négatif, retard absurde, etc.)
+Nomenclatures non reconnues (fournisseur inconnu / mapping)
+Sortie attendue : un rapport “Data Quality” + correction guidée.
+9. Prédiction : horizon & précision
+Horizon (paramétrable)
+Par défaut : prochaine livraison (short term)
+Options : 2 semaines / 1 mois / horizon par gate
+Minimum data (règle de cadrage)
+Le cahier des charges doit inclure un chapitre “data sufficiency” :
+volume minimum par fournisseur
+diversité des cas (retard vs non retard)
+fenêtre historique minimale (ex : 6–12 mois recommandé)
+(La valeur exacte dépendra de la variance réelle : on la fixera après diagnostic dataset.)
+10. Visualisation / accès
+Mode workspace (ex : par usine / commodité / projet) + mode global.
+“Layers” : comparaison fournisseurs, catégorisation (A/B/C), top risques, tendances.
+11. Formats & intégrations
+import CSV (séparateur virgule ; option point-virgule à prévoir).
+ Excel, API, connecteurs (ERP/SharePoint/SQL).
+12. Exigences non fonctionnelles
+Rôles : admin / analyste / viewer.
+Journal d’audit (imports, modifications KPI).
+Performance : affichage < 3s sur dashboard standard.
+Sécurité : contrôle accès + chiffrement stockage (si cloud).
+
+13. Livrables attendus
+Un modèle de données industriel
+Un moteur IA prédictif
+Un cockpit KPI multi-niveaux
+Un module Data Quality Gate
+Un système d’alertes et d’actions
+Une capacité d’évolution (nouveaux KPI, nouveaux fournisseurs)
+
+Objectif de l’extension
+Exploiter les historiques de défauts qualité et les outputs prédictifs afin d’alimenter les référentiels qualité et d’ingénierie.
+Usages principaux
+Actualisation des plans de contrôle (points de contrôle, fréquence, méthodes).
+Mise à jour de la valeur d’occurrence et de détection dans les PFMEA.
+Support au design des nouveaux niveaux ou variantes de composants.
+Aide à la décision lors des changements techniques (engineering change).
+
+
+
+
+

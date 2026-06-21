@@ -185,6 +185,48 @@ function getPatterns() {
         }
       },
     },
+    {
+      // DASHBOARD & WORKSPACES ROUTE PROTECTION
+      pattern: new URLPattern({ pathname: '/dashboard/*?' }),
+      handler: async (req: NextRequest, res: NextResponse) => {
+        const { data } = await getUser(req, res);
+        const origin = req.nextUrl.origin;
+        const next = req.nextUrl.pathname;
+
+        if (!data?.claims) {
+          const signIn = pathsConfig.auth.signIn;
+          return NextResponse.redirect(new URL(`${signIn}?next=${next}`, origin).href);
+        }
+      },
+    },
+    {
+      // SIGMAXIS — Redirigé vers /workspaces (toutes les fonctionnalités fusionnées)
+      pattern: new URLPattern({ pathname: '/sigmaxis/*?' }),
+      handler: async (req: NextRequest, res: NextResponse) => {
+        const origin = req.nextUrl.origin;
+        // Redirection permanente vers /workspaces
+        return NextResponse.redirect(new URL('/workspaces', origin).href, { status: 301 });
+      },
+    },
+    {
+      // WORKSPACES PROTECTION
+      // In development mode, allow access without auth for easier local development
+      pattern: new URLPattern({ pathname: '/workspaces/*?' }),
+      handler: async (req: NextRequest, res: NextResponse) => {
+        // Allow access in development mode without authentication
+        if (process.env.NODE_ENV !== 'production') {
+          return;
+        }
+
+        const { data } = await getUser(req, res);
+        const origin = req.nextUrl.origin;
+
+        if (!data?.claims) {
+          const signIn = pathsConfig.auth.signIn;
+          return NextResponse.redirect(new URL(`${signIn}?next=/workspaces`, origin).href);
+        }
+      },
+    },
   ];
 }
 

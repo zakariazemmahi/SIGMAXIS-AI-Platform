@@ -204,9 +204,9 @@ class LLMColumnAnalyzer:
         self.ollama_available = self._check_ollama_available()
         self.ollama_model = self._get_best_available_model()
         if self.ollama_available and self.ollama_model:
-            print(f"✅ Local Ollama LLM available at {OLLAMA_BASE_URL} (model: {self.ollama_model})")
+            print(f"[OK] Local Ollama LLM available at {OLLAMA_BASE_URL} (model: {self.ollama_model})")
         else:
-            print(f"⚠️ Ollama not available or no suitable model. Using pattern-based fallback.")
+            print(f"[WARN] Ollama not available or no suitable model. Using pattern-based fallback.")
     
     def _get_best_available_model(self) -> Optional[str]:
         """Get the best available model from Ollama (prefer smaller models for low memory)"""
@@ -359,14 +359,14 @@ Respond with ONLY valid JSON in this exact format:
             
             if response.status_code != 200:
                 error_msg = response.text
-                print(f"⚠️ Ollama returned status {response.status_code}: {error_msg[:100]}")
+                print(f"[WARN] Ollama returned status {response.status_code}: {error_msg[:100]}")
                 return None
             
             # Parse the response
             result = response.json()
             response_text = result.get("response", "").strip()
             
-            print(f"📝 Raw LLM response length: {len(response_text)} chars")
+            print(f"[INFO] Raw LLM response length: {len(response_text)} chars")
             
             # Remove markdown code blocks if present
             response_text = re.sub(r'^```(?:json)?\s*', '', response_text)
@@ -385,17 +385,17 @@ Respond with ONLY valid JSON in this exact format:
                 response_text = re.sub(r',\s*]', ']', response_text)  # Remove trailing commas in arrays
             
             parsed = json.loads(response_text)
-            print(f"✅ Successfully parsed LLM JSON response")
+            print(f"[OK] Successfully parsed LLM JSON response")
             return parsed
             
         except json.JSONDecodeError as e:
-            print(f"⚠️ Failed to parse LLM response as JSON: {e}")
+            print(f"[WARN] Failed to parse LLM response as JSON: {e}")
             return None
         except requests.exceptions.Timeout:
-            print("⚠️ Ollama request timed out")
+            print("[WARN] Ollama request timed out")
             return None
         except Exception as e:
-            print(f"⚠️ Ollama API call failed: {e}")
+            print(f"[WARN] Ollama API call failed: {e}")
             return None
     
     def analyze_csv(self, df: pd.DataFrame) -> Dict[str, Any]:
@@ -437,7 +437,7 @@ Respond with ONLY valid JSON in this exact format:
         llm_result = self._call_ollama_llm(columns_info)
         
         if llm_result and "mappings" in llm_result:
-            print("✅ Using LOCAL Ollama LLM for column mapping analysis")
+            print("[OK] Using LOCAL Ollama LLM for column mapping analysis")
             
             # Convert LLM response to our format
             mappings = []
@@ -464,7 +464,7 @@ Respond with ONLY valid JSON in this exact format:
             
         else:
             # Fallback to pattern matching
-            print("⚠️ Using pattern-based fallback for column mapping")
+            print("[WARN] Using pattern-based fallback for column mapping")
             mappings = []
             
             for col in df.columns:
@@ -729,7 +729,7 @@ Respond with ONLY valid JSON in this exact format:
             if has_delay_direct and not has_dates:
                 issues.append({
                     "severity": "info",
-                    "message": "✓ Direct delay values detected. Date columns are not required."
+                    "message": "Direct delay values detected. Date columns are not required."
                 })
         
         # Case-specific checks for defects_only
@@ -753,7 +753,7 @@ Respond with ONLY valid JSON in this exact format:
                 formula = "defective_count / total_count" if has_total else "defective_count / (defective_count + non_defective_count)"
                 issues.append({
                     "severity": "info",
-                    "message": f"✓ Defect rate will be computed as: {formula}"
+                    "message": f"Defect rate will be computed as: {formula}"
                 })
             
             # Warning if defective count found but no denominator
@@ -902,8 +902,9 @@ class DataNormalizer:
             )
     
     def _apply_mappings(self, df: pd.DataFrame, mappings: List[Dict]) -> pd.DataFrame:
-        """Apply column mappings to create standardized DataFrame"""
+        """Apply column mappings to create standardized DataFrame while retaining all other columns"""
         result = pd.DataFrame()
+        mapped_sources = set()
         
         for mapping in mappings:
             source_col = mapping["source_column"]
@@ -917,10 +918,6 @@ class DataNormalizer:
             else:
                 target_role_value = str(target_role)
             
-            # Skip ignored columns
-            if target_role_value == "ignore" or target_role == ColumnRole.IGNORE:
-                continue
-            
             if source_col not in df.columns:
                 self.warnings.append(ValidationWarning(
                     severity="warning",
@@ -928,8 +925,15 @@ class DataNormalizer:
                     column=source_col
                 ))
                 continue
+                
+            mapped_sources.add(source_col)
             
-            # Map to standard column name (use the value, not the enum)
+            # Skip mapping to 'ignore' but KEEP the original column
+            if target_role_value == "ignore" or target_role == ColumnRole.IGNORE:
+                result[source_col] = df[source_col].copy()
+                continue
+            
+            # Map to standard column name
             result[target_role_value] = df[source_col].copy()
             
             self.transformations.append(TransformationLog(
@@ -938,6 +942,11 @@ class DataNormalizer:
                 details=f"Mapped '{source_col}' to '{target_role_value}'",
                 rows_affected=len(df)
             ))
+            
+        # Copy over any unmapped columns to retain custom user data
+        for col in df.columns:
+            if col not in mapped_sources and col not in result.columns:
+                result[col] = df[col].copy()
         
         return result
     

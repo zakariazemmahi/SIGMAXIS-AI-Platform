@@ -19,6 +19,7 @@ import { i18nResolver } from '~/lib/i18n/i18n.resolver';
 import { getI18nSettings } from '~/lib/i18n/i18n.settings';
 
 import { ReactQueryProvider } from './react-query-provider';
+import { RBACProvider } from '~/lib/auth/useCurrentUser';
 
 const captchaSiteKey = authConfig.captchaTokenSiteKey;
 
@@ -58,7 +59,9 @@ export function RootProviders({
               defaultTheme={theme}
               enableColorScheme={false}
             >
-              {children}
+              <RBACProvider>
+                {children}
+              </RBACProvider>
             </ThemeProvider>
           </AuthProvider>
         </CaptchaProvider>

@@ -32,6 +32,13 @@ from backend.upload_routes import router as upload_router, get_uploaded_data
 from backend.workspace_routes import router as workspace_router
 from backend.reporting_routes import router as reporting_router
 from backend.admin_routes import router as admin_router
+from backend.routes.ingestion_routes import router as ingestion_router
+from backend.routes.quality_routes import router as quality_router
+from backend.routes.kpi_routes import router as kpi_router
+from backend.routes.prediction_routes import router as prediction_router
+from backend.routes.alert_routes import router as alert_router
+from backend.routes.action_routes import router as action_router
+from backend.routes.engineering_routes import router as engineering_router
 
 # ============================================
 # CONFIGURATION FASTAPI
@@ -40,9 +47,9 @@ from backend.admin_routes import router as admin_router
 init_db()
 
 app = FastAPI(
-    title="API Fournisseurs - Analyse Prédictive Avancée",
-    version="3.0.0",
-    description="Backend avec prédictions avancées (Moyenne Glissante + Régression Linéaire + Exponentielle Lissée)"
+    title="SIGMAXIS AI Platform — API Fournisseurs",
+    version="5.0.0",
+    description="Plateforme IA : Gestion Approvisionnement & Défauts Qualité (Prédiction KPI)"
 )
 
 origins = [
@@ -69,6 +76,27 @@ app.include_router(reporting_router)
 
 # Include admin router
 app.include_router(admin_router)
+
+# Include v2 ingestion router
+app.include_router(ingestion_router)
+
+# Include v2 quality router
+app.include_router(quality_router)
+
+# Include v2 KPI engine router
+app.include_router(kpi_router)
+
+# Include v2 prediction router
+app.include_router(prediction_router)
+
+# Include v2 alert router
+app.include_router(alert_router)
+
+# Include v2 corrective action router
+app.include_router(action_router)
+
+# Include v2 engineering change router
+app.include_router(engineering_router)
 
 # ============================================
 # MODÈLES PYDANTIC
@@ -117,16 +145,16 @@ class OrderRead(BaseModel):
 @app.on_event("startup")
 async def startup_event():
     """Vérifie la connexion à la base de données au démarrage"""
-    print("🚀 Démarrage de l'API Fournisseurs v3.0...")
+    print("[START] Demarrage de l'API Fournisseurs v3.0...")
     try:
         db = next(get_db())
         supplier_count = db.query(Supplier).count()
         order_count = db.query(Order).count()
-        print(f"✅ Connexion réussie : {supplier_count} fournisseurs, {order_count} commandes")
-        print(f"📊 Prédictions: Moyenne Glissante + Régression Linéaire + Exponentielle Lissée")
+        print(f"[OK] Connexion reussie : {supplier_count} fournisseurs, {order_count} commandes")
+        print(f"[ML] Predictions: Moyenne Glissante + Regression Lineaire + Exponentielle Lissee")
         db.close()
     except Exception as e:
-        print(f"⚠️ Attention : Problème de connexion : {e}")
+        print(f"[WARN] Attention : Probleme de connexion : {e}")
 
 # ============================================
 # ENDPOINTS DE BASE
@@ -197,7 +225,7 @@ async def get_dashboard_data(db: Session = Depends(get_db)):
             "data_source": "uploaded" if uploaded_df is not None else "database"
         }
     except Exception as e:
-        print(f"❌ Erreur dans get_dashboard_data: {e}")
+        print(f"[ERR] Erreur dans get_dashboard_data: {e}")
         raise HTTPException(status_code=500, detail=f"Erreur : {str(e)}")
 
 @app.get("/api/predictions", response_model=Dict[str, Any])
@@ -224,7 +252,7 @@ async def get_predictions(
             "note": "Les 3 méthodes sont combinées pour une prédiction plus robuste"
         }
     except Exception as e:
-        print(f"❌ Erreur dans get_predictions: {e}")
+        print(f"[ERR] Erreur dans get_predictions: {e}")
         raise HTTPException(status_code=500, detail=f"Erreur : {str(e)}")
 
 @app.get("/api/predictions/compare/{supplier_name}", response_model=Dict[str, Any])
@@ -245,7 +273,7 @@ async def compare_prediction_methods(supplier_name: str, db: Session = Depends(g
     except HTTPException:
         raise
     except Exception as e:
-        print(f"❌ Erreur dans compare_prediction_methods: {e}")
+        print(f"[ERR] Erreur dans compare_prediction_methods: {e}")
         raise HTTPException(status_code=500, detail=f"Erreur : {str(e)}")
 
 @app.get("/api/supplier/{supplier_name}", response_model=Dict[str, Any])
@@ -266,7 +294,7 @@ async def get_supplier_detail(supplier_name: str, db: Session = Depends(get_db))
     except HTTPException:
         raise
     except Exception as e:
-        print(f"❌ Erreur dans get_supplier_detail: {e}")
+        print(f"[ERR] Erreur dans get_supplier_detail: {e}")
         raise HTTPException(status_code=500, detail=f"Erreur : {str(e)}")
 
 @app.get("/api/actions", response_model=Dict[str, Any])
@@ -292,7 +320,7 @@ async def get_actions(db: Session = Depends(get_db)):
             "low_priority": low_priority
         }
     except Exception as e:
-        print(f"❌ Erreur dans get_actions: {e}")
+        print(f"[ERR] Erreur dans get_actions: {e}")
         raise HTTPException(status_code=500, detail=f"Erreur : {str(e)}")
 
 @app.get("/api/distribution", response_model=Dict[str, Any])
@@ -312,7 +340,7 @@ async def get_distribution(db: Session = Depends(get_db)):
             "total_suppliers": len(risques)
         }
     except Exception as e:
-        print(f"❌ Erreur dans get_distribution: {e}")
+        print(f"[ERR] Erreur dans get_distribution: {e}")
         raise HTTPException(status_code=500, detail=f"Erreur : {str(e)}")
 
 @app.get("/api/stats", response_model=Dict[str, Any])
@@ -330,7 +358,7 @@ async def get_stats(
         stats = calculer_stats_periode(df, jours=periode)
         return stats
     except Exception as e:
-        print(f"❌ Erreur dans get_stats: {e}")
+        print(f"[ERR] Erreur dans get_stats: {e}")
         raise HTTPException(status_code=500, detail=f"Erreur : {str(e)}")
 
 @app.get("/api/suppliers/list", response_model=Dict[str, Any])
@@ -358,7 +386,7 @@ async def get_suppliers_list(db: Session = Depends(get_db)):
             "suppliers": suppliers_list
         }
     except Exception as e:
-        print(f"❌ Erreur dans get_suppliers_list: {e}")
+        print(f"[ERR] Erreur dans get_suppliers_list: {e}")
         raise HTTPException(status_code=500, detail=f"Erreur : {str(e)}")
 
 # ============================================
@@ -381,14 +409,14 @@ async def create_supplier(
         db.commit()
         db.refresh(new_supplier)
         
-        print(f"✅ Fournisseur créé : {new_supplier.name}")
+        print(f"[OK] Fournisseur créé : {new_supplier.name}")
         return new_supplier
     
     except HTTPException:
         raise
     except Exception as e:
         db.rollback()
-        print(f"❌ Erreur lors de la création: {e}")
+        print(f"[ERR] Erreur lors de la création: {e}")
         raise HTTPException(status_code=500, detail=f"Erreur : {str(e)}")
 
 @app.get("/api/supplier/static/list", response_model=List[SupplierRead])
@@ -398,7 +426,7 @@ async def get_static_suppliers(db: Session = Depends(get_db)):
         suppliers = db.query(Supplier).all()
         return suppliers
     except Exception as e:
-        print(f"❌ Erreur dans get_static_suppliers: {e}")
+        print(f"[ERR] Erreur dans get_static_suppliers: {e}")
         raise HTTPException(status_code=500, detail=f"Erreur : {str(e)}")
 
 @app.delete("/api/supplier/static/{name}", response_model=Dict[str, str])
@@ -421,14 +449,14 @@ async def delete_static_supplier(name: str, db: Session = Depends(get_db)):
         db.delete(db_supplier)
         db.commit()
         
-        print(f"✅ Fournisseur supprimé : {name}")
+        print(f"[OK] Fournisseur supprimé : {name}")
         return {"message": f"Fournisseur '{name}' supprimé"}
     
     except HTTPException:
         raise
     except Exception as e:
         db.rollback()
-        print(f"❌ Erreur lors de la suppression: {e}")
+        print(f"[ERR] Erreur lors de la suppression: {e}")
         raise HTTPException(status_code=500, detail=f"Erreur : {str(e)}")
 
 # ============================================
@@ -451,14 +479,14 @@ async def create_order(
         db.commit()
         db.refresh(new_order)
         
-        print(f"✅ Commande créée pour {supplier.name}")
+        print(f"[OK] Commande créée pour {supplier.name}")
         return new_order
     
     except HTTPException:
         raise
     except Exception as e:
         db.rollback()
-        print(f"❌ Erreur lors de la création: {e}")
+        print(f"[ERR] Erreur lors de la création: {e}")
         raise HTTPException(status_code=500, detail=f"Erreur : {str(e)}")
 
 @app.get("/api/orders/list")
@@ -480,7 +508,7 @@ async def get_orders_list(
             "orders": orders
         }
     except Exception as e:
-        print(f"❌ Erreur dans get_orders_list: {e}")
+        print(f"[ERR] Erreur dans get_orders_list: {e}")
         raise HTTPException(status_code=500, detail=f"Erreur : {str(e)}")
 
 # ============================================
@@ -576,14 +604,14 @@ async def populate_demo_data(db: Session = Depends(get_db)):
         order_count = db.query(Order).count()
         
         return {
-            "message": "✅ Données de démonstration avec scénarios réalistes",
+            "message": "[OK] Données de démonstration avec scénarios réalistes",
             "suppliers_created": supplier_count,
             "orders_created": order_count,
             "scenarios": {
                 "fournisseur_a": "Stable et fiable",
-                "fournisseur_b": "⚠️ DÉRIVE: Défauts augmentent progressivement",
+                "fournisseur_b": "[WARN] DÉRIVE: Défauts augmentent progressivement",
                 "fournisseur_c": "Excellent partenaire",
-                "fournisseur_d": "⚠️ RETARDS: Délais augmentent au milieu de la période",
+                "fournisseur_d": "[WARN] RETARDS: Délais augmentent au milieu de la période",
                 "fournisseur_e": "Normal",
                 "fournisseur_f": "Normal"
             }
@@ -591,7 +619,7 @@ async def populate_demo_data(db: Session = Depends(get_db)):
     
     except Exception as e:
         db.rollback()
-        print(f"❌ Erreur lors de l'insertion: {e}")
+        print(f"[ERR] Erreur lors de l'insertion: {e}")
         raise HTTPException(status_code=500, detail=f"Erreur : {str(e)}")
 
 @app.delete("/api/demo/reset")
@@ -604,12 +632,12 @@ async def reset_demo_data(db: Session = Depends(get_db)):
         db.commit()
         
         return {
-            "message": "⚠️ Base de données réinitialisée",
+            "message": "[WARN] Base de données réinitialisée",
             "orders_deleted": order_count,
             "suppliers_deleted": supplier_count
         }
     
     except Exception as e:
         db.rollback()
-        print(f"❌ Erreur lors de la réinitialisation: {e}")
+        print(f"[ERR] Erreur lors de la réinitialisation: {e}")
         raise HTTPException(status_code=500, detail=f"Erreur : {str(e)}")

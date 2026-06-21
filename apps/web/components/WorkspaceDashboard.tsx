@@ -13,10 +13,12 @@
 
 import { useState, useEffect, useCallback } from 'react';
 import axios from 'axios';
+import Link from 'next/link';
 import {
   Plus, FolderOpen, Trash2, Settings, Calendar,
   Database, AlertCircle, CheckCircle, FileText,
-  BarChart3, ChevronRight, Search
+  BarChart3, ChevronRight, Search, Zap, Upload,
+  Shield, Brain, ArrowRight, Info
 } from 'lucide-react';
 import { AppLogo } from './app-logo';
 
@@ -39,33 +41,69 @@ interface Workspace {
   row_count: number;
 }
 
-// Data type case descriptions for display
-// Each case generates a specific dashboard with isolated KPIs and charts
+// Nouveaux types V2 SIGMAXIS — format unifié avec auto-détection
 const DATA_TYPE_INFO = {
-  delays: {
-    label: 'Case A - Retards Uniquement',
-    description: 'Analyse des délais de livraison (dates promises vs livrées)',
-    columns: ['supplier', 'date_promised', 'date_delivered'],
+  sigmaxis: {
+    label: 'SIGMAXIS V2 — Format Unifié (Recommandé)',
+    description: 'Import intelligent avec auto-détection de 76 alias de colonnes. KPIs OTD, PPM, ABC, prédictions IA et alertes automatiques.',
+    columns: ['supplier_name', 'planned_date', 'actual_date', 'qty_planned', 'qty_delivered', 'delay_days', 'defect_type', 'qty_defective', 'qty_inspected'],
     color: 'bg-blue-100 text-blue-800',
+    badge: 'RECOMMANDÉ',
+    badgeColor: 'bg-blue-600 text-white',
+    icon: '⚡',
+    features: ['OTD + PPM + ABC automatique', 'Prédictions IA RandomForest', 'Alertes temps réel'],
+  },
+  delivery_only: {
+    label: 'Livraisons Uniquement',
+    description: 'Analyse des délais de livraison : OTD, retards moyens, tendances.',
+    columns: ['supplier_name', 'planned_date', 'actual_date', 'qty_planned', 'qty_delivered'],
+    color: 'bg-emerald-100 text-emerald-800',
+    badge: 'STANDARD',
+    badgeColor: 'bg-gray-500 text-white',
     icon: '📅',
-    metrics: ['Taux de retard', 'Retard moyen', 'Ponctualité']
+    features: ['OTD rate', 'Retard moyen', 'Tendances mensuelles'],
+  },
+  quality_only: {
+    label: 'Qualité Uniquement',
+    description: 'Analyse des incidents qualité : PPM, taux de défauts, récurrence.',
+    columns: ['supplier_name', 'defect_type', 'qty_defective', 'qty_inspected', 'severity'],
+    color: 'bg-purple-100 text-purple-800',
+    badge: 'STANDARD',
+    badgeColor: 'bg-gray-500 text-white',
+    icon: '🔍',
+    features: ['PPM rate', 'Défauts critiques', 'Récurrences'],
+  },
+  // Garder la compatibilité V1
+  delays: {
+    label: 'V1 — Retards (Legacy)',
+    description: 'Ancien format Case A. Compatible avec les fichiers existants.',
+    columns: ['supplier', 'date_promised', 'date_delivered'],
+    color: 'bg-gray-100 text-gray-600',
+    badge: 'LEGACY',
+    badgeColor: 'bg-gray-400 text-white',
+    icon: '📁',
+    features: ['Compatibilité V1 uniquement'],
   },
   late_days: {
-    label: 'Case B - Défauts Uniquement',
-    description: 'Analyse du taux de défauts par commande',
+    label: 'V1 — Défauts (Legacy)',
+    description: 'Ancien format Case B. Compatible avec les fichiers existants.',
     columns: ['supplier', 'defects'],
-    color: 'bg-purple-100 text-purple-800',
-    icon: '🔍',
-    metrics: ['Taux de défaut', 'Défaut moyen', 'Conformité']
+    color: 'bg-gray-100 text-gray-600',
+    badge: 'LEGACY',
+    badgeColor: 'bg-gray-400 text-white',
+    icon: '📁',
+    features: ['Compatibilité V1 uniquement'],
   },
   mixed: {
-    label: 'Case C - Mixte (Retards + Défauts)',
-    description: 'Analyse combinée des retards et défauts',
+    label: 'V1 — Mixte (Legacy)',
+    description: 'Ancien format Case C. Compatible avec les fichiers existants.',
     columns: ['supplier', 'date_promised', 'date_delivered', 'defects'],
-    color: 'bg-green-100 text-green-800',
-    icon: '📊',
-    metrics: ['Tous les KPIs', 'Alertes combinées', 'Prédictions complètes']
-  }
+    color: 'bg-gray-100 text-gray-600',
+    badge: 'LEGACY',
+    badgeColor: 'bg-gray-400 text-white',
+    icon: '📁',
+    features: ['Compatibilité V1 uniquement'],
+  },
 };
 
 // ============================================
@@ -89,12 +127,13 @@ export default function WorkspaceDashboard({ onSelectWorkspace }: WorkspaceDashb
   const [searchTerm, setSearchTerm] = useState('');
   const [statusFilter, setStatusFilter] = useState<string>('all');
 
-  // New workspace form state (METADATA ONLY - no dataset at creation)
+  // New workspace form state
   const [newWorkspace, setNewWorkspace] = useState({
     name: '',
     description: '',
-    data_type: 'delays'
+    data_type: 'sigmaxis'   // V2 par défaut
   });
+  const [showLegacy, setShowLegacy] = useState(false);
   const [creating, setCreating] = useState(false);
 
   // ============================================
@@ -137,7 +176,7 @@ export default function WorkspaceDashboard({ onSelectWorkspace }: WorkspaceDashb
       await axios.post(`${API_BASE_URL}/api/workspaces`, newWorkspace);
       
       // Reset form and refresh list
-      setNewWorkspace({ name: '', description: '', data_type: 'delays' });
+      setNewWorkspace({ name: '', description: '', data_type: 'sigmaxis' });
       setShowCreateModal(false);
       await fetchWorkspaces();
     } catch (err) {
@@ -432,11 +471,12 @@ export default function WorkspaceDashboard({ onSelectWorkspace }: WorkspaceDashb
         {showCreateModal && (
           <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/50 backdrop-blur-sm overflow-y-auto py-8">
             <div className="bg-white rounded-2xl p-8 w-full max-w-lg mx-4 shadow-2xl">
-              <h2 className="text-2xl font-bold text-gray-900 mb-2">
+              <h2 className="text-xl font-bold text-gray-900 mb-1 flex items-center gap-2">
+                <Zap className="w-5 h-5 text-blue-600" />
                 Nouveau Workspace
               </h2>
               <p className="text-gray-500 mb-6 text-sm">
-                Étape 1/2 : Définissez les métadonnées. L'import de données se fera ensuite via "Configurer".
+                Créez un workspace SIGMAXIS V2 pour accéder à toutes les nouvelles fonctionnalités.
               </p>
 
               {/* Name Input */}
@@ -469,17 +509,34 @@ export default function WorkspaceDashboard({ onSelectWorkspace }: WorkspaceDashb
 
               {/* Data Type Selection */}
               <div className="mb-6">
-                <label className="block text-sm font-medium text-gray-700 mb-3">
-                  Type de données (Case) *
-                </label>
+                <div className="flex items-center justify-between mb-3">
+                  <label className="block text-sm font-medium text-gray-700">
+                    Type de workspace *
+                  </label>
+                  <button
+                    type="button"
+                    onClick={() => setShowLegacy(!showLegacy)}
+                    className="text-xs text-gray-400 hover:text-gray-600 underline"
+                  >
+                    {showLegacy ? 'Masquer' : 'Voir'} formats legacy V1
+                  </button>
+                </div>
+
                 <div className="space-y-3">
-                  {Object.entries(DATA_TYPE_INFO).map(([key, info]) => (
+                  {/* Filtrer : V2 en haut, legacy masqués par défaut */}
+                  {Object.entries(DATA_TYPE_INFO)
+                    .filter(([key]) => showLegacy ? true : !['delays', 'late_days', 'mixed'].includes(key))
+                    .map(([key, info]) => (
                     <label
                       key={key}
-                      className={`flex items-start gap-3 p-4 rounded-lg border cursor-pointer transition-all ${
+                      className={`flex items-start gap-3 p-4 rounded-xl border-2 cursor-pointer transition-all ${
                         newWorkspace.data_type === key
-                          ? 'border-blue-500 bg-blue-50'
-                          : 'border-gray-200 bg-gray-50 hover:border-gray-300'
+                          ? key === 'sigmaxis'
+                            ? 'border-blue-500 bg-blue-50'
+                            : 'border-gray-400 bg-gray-50'
+                          : 'border-gray-200 bg-white hover:border-gray-300'
+                      } ${
+                        ['delays','late_days','mixed'].includes(key) ? 'opacity-60' : ''
                       }`}
                     >
                       <input
@@ -488,30 +545,73 @@ export default function WorkspaceDashboard({ onSelectWorkspace }: WorkspaceDashb
                         value={key}
                         checked={newWorkspace.data_type === key}
                         onChange={(e) => setNewWorkspace({ ...newWorkspace, data_type: e.target.value })}
-                        className="mt-1"
+                        className="mt-1.5"
                       />
-                      <div>
-                        <p className="font-medium text-gray-900">{info.icon} {info.label}</p>
-                        <p className="text-sm text-gray-500">{info.description}</p>
-                        <p className="text-xs text-gray-400 mt-1">
-                          Format CSV: <code className="bg-gray-100 px-1 rounded">{info.columns.join(', ')}</code>
+                      <div className="flex-1 min-w-0">
+                        <div className="flex items-center gap-2 mb-1">
+                          <span>{info.icon}</span>
+                          <p className="font-semibold text-gray-900 text-sm">{info.label}</p>
+                          <span className={`text-[10px] font-bold px-1.5 py-0.5 rounded-full ${info.badgeColor}`}>
+                            {info.badge}
+                          </span>
+                        </div>
+                        <p className="text-xs text-gray-500 mb-2">{info.description}</p>
+                        {/* Colonnes attendues */}
+                        <p className="text-[10px] text-gray-400 mb-2">
+                          Colonnes: <code className="bg-gray-100 px-1 rounded text-gray-600">{info.columns.slice(0,4).join(', ')}{info.columns.length > 4 ? '...' : ''}</code>
                         </p>
+                        {/* Features (V2 seulement) */}
+                        {'features' in info && !['delays','late_days','mixed'].includes(key) && (
+                          <div className="flex flex-wrap gap-1">
+                            {(info.features as string[]).map(f => (
+                              <span key={f} className="text-[10px] px-2 py-0.5 bg-blue-100 text-blue-700 rounded-full">{f}</span>
+                            ))}
+                          </div>
+                        )}
                       </div>
                     </label>
                   ))}
                 </div>
               </div>
 
-              {/* Info box about next step */}
-              <div className="mb-6 p-4 bg-blue-50 border border-blue-200 rounded-lg">
+              {/* Info box V2 */}
+              <div className={`mb-6 p-4 rounded-xl border ${
+                newWorkspace.data_type === 'sigmaxis'
+                  ? 'bg-blue-50 border-blue-200'
+                  : ['delays','late_days','mixed'].includes(newWorkspace.data_type)
+                    ? 'bg-amber-50 border-amber-200'
+                    : 'bg-gray-50 border-gray-200'
+              }`}>
                 <div className="flex items-start gap-3">
-                  <Settings className="h-5 w-5 text-blue-500 flex-shrink-0 mt-0.5" />
+                  <Zap className={`h-5 w-5 flex-shrink-0 mt-0.5 ${
+                    newWorkspace.data_type === 'sigmaxis' ? 'text-blue-500' : 'text-amber-500'
+                  }`} />
                   <div>
-                    <p className="text-sm font-medium text-blue-800">Étape suivante : Configuration</p>
-                    <p className="text-xs text-blue-600 mt-1">
-                      Après la création, vous pourrez importer votre dataset CSV pour activer le workspace.
-                      Les dashboards et prédictions seront disponibles uniquement après cette configuration.
-                    </p>
+                    {newWorkspace.data_type === 'sigmaxis' ? (
+                      <>
+                        <p className="text-sm font-semibold text-blue-800 mb-1">Format SIGMAXIS V2 — Import Intelligent</p>
+                        <p className="text-xs text-blue-600">
+                          Après création, importez votre CSV via <strong>SIGMAXIS → Import CSV</strong>.
+                          Le système détecte automatiquement 76 alias de colonnes (ex: "fournisseur", "supplier", "nom_frs"...).
+                          Toutes les fonctionnalités seront disponibles : KPIs, IA, alertes.
+                        </p>
+                      </>
+                    ) : ['delays','late_days','mixed'].includes(newWorkspace.data_type) ? (
+                      <>
+                        <p className="text-sm font-semibold text-amber-800 mb-1">Format Legacy V1</p>
+                        <p className="text-xs text-amber-600">
+                          Ce format est maintenu pour compatibilité. Pour profiter de toutes les nouvelles
+                          fonctionnalités (IA, alertes), utilisez le format SIGMAXIS V2.
+                        </p>
+                      </>
+                    ) : (
+                      <>
+                        <p className="text-sm font-semibold text-gray-800 mb-1">Étape suivante : Import CSV</p>
+                        <p className="text-xs text-gray-600">
+                          Après création, importez vos données via SIGMAXIS → Import CSV.
+                        </p>
+                      </>
+                    )}
                   </div>
                 </div>
               </div>
@@ -521,7 +621,8 @@ export default function WorkspaceDashboard({ onSelectWorkspace }: WorkspaceDashb
                 <button
                   onClick={() => {
                     setShowCreateModal(false);
-                    setNewWorkspace({ name: '', description: '', data_type: 'delays' });
+                    setNewWorkspace({ name: '', description: '', data_type: 'sigmaxis' });
+                    setShowLegacy(false);
                   }}
                   className="flex-1 px-4 py-3 bg-gray-100 hover:bg-gray-200 text-gray-700 font-medium rounded-lg transition-colors"
                 >

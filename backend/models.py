@@ -25,6 +25,9 @@ class Supplier(Base):
     email = Column(String(200))
     phone = Column(String(50))
     address = Column(Text)
+    category = Column(String(100))  # v2: supplier category (e.g., raw material, subassembly, logistics)
+    contact_name = Column(String(200))  # v2: primary contact for corrective actions
+    contact_email = Column(String(200))  # v2: contact email for notifications
     quality_rating = Column(Integer, default=5)
     delivery_rating = Column(Integer, default=5)
     notes = Column(Text)

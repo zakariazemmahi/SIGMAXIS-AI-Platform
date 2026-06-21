@@ -104,16 +104,26 @@ def init_db():
     Crée toutes les tables définies dans les modèles
     À appeler au démarrage de l'application
     Includes: Supplier, Order, Account, Workspace, WorkspaceDataset, CustomKPI, ModelSelection, Admin tables
+    Plus v2: Component, DesignVersion, DeliveryRecord, DefectIncident, ImportLog,
+             KPIDefinition, Alert, CorrectiveAction, CorrectiveActionHistory, PFMEARecord
     """
     try:
         # Import workspace models to ensure they're registered with Base
         from backend.workspace_models import Workspace, WorkspaceDataset, CustomKPI, ModelSelection
         # Import admin models
         from backend.admin_models import UserRoleAssignment, AdminAuditLog
+        # Import v2 extended models
+        from backend.models_v2 import (
+            Component, DesignVersion, DeliveryRecord, DefectIncident,
+            ImportLog, KPIDefinition, Alert, CorrectiveAction,
+            CorrectiveActionHistory, PFMEARecord
+        )
         
         Base.metadata.create_all(bind=engine)
         print("[OK] Tables de base de données créées/vérifiées")
         print("[OK] Tables Workspace ajoutées: workspaces, workspace_datasets, custom_kpis, model_selections")
         print("[OK] Tables Admin ajoutées: user_roles, admin_audit_logs")
+        print("[OK] Tables v2 ajoutées: components, design_versions, delivery_records, defect_incidents,")
+        print("     import_logs, kpi_definitions, alerts, corrective_actions, corrective_action_history, pfmea_records")
     except Exception as e:
         print(f"[ERROR] Erreur lors de la création des tables : {e}")

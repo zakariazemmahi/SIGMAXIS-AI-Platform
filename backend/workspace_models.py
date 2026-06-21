@@ -24,14 +24,18 @@ except ImportError:
 
 class DataTypeCase(str, Enum):
     """
-    Data type cases for different prediction scenarios:
-    - CASE_A: Delays format (supplier, date_promised, date_delivered, defects)
-    - CASE_B: Late Days format (supplier, order_date, expected_days, actual_days, quality_score)
-    - CASE_C: Mixed format (combines both delay and quality metrics)
+    Data type cases for workspace analysis.
+    V2 types (SIGMAXIS): unified format with auto-detection of 76 column aliases.
+    V1 types (legacy): original Case A/B/C formats.
     """
-    CASE_A = "delays"      # Original format: delay predictions
-    CASE_B = "late_days"   # Late days format: late-day predictions
-    CASE_C = "mixed"       # Combined format: both metrics
+    # ── V2 SIGMAXIS types ──────────────────────────
+    SIGMAXIS      = "sigmaxis"       # Format unifie V2 (recommande)
+    DELIVERY_ONLY = "delivery_only"  # Livraisons uniquement V2
+    QUALITY_ONLY  = "quality_only"   # Qualite uniquement V2
+    # ── V1 legacy types (compatibilite) ────────────
+    CASE_A = "delays"      # Format original: retards
+    CASE_B = "late_days"   # Format late_days: jours de retard
+    CASE_C = "mixed"       # Format mixte: retards + defauts
 
 
 class WorkspaceStatus(str, Enum):

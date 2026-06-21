@@ -1,0 +1,6 @@
+fournisseur;date_prevue;date_reelle;qte_prevue;qte_livree;type_defaut;code_defaut;severite;nb_defectueux;nb_inspectes;cause_presumee;commentaire;num_commande
+Forge Industrie;2024-03-01;2024-03-01;200;200;;;;;;;;CMD-301
+Forge Industrie;2024-03-15;2024-03-18;300;290;dimensionnel;DIM-10;majeur;10;300;capacité;Surcharge production;CMD-302
+Forge Industrie;2024-04-01;2024-04-01;250;250;;;;;;;;CMD-303
+Forge Industrie;2024-04-20;2024-04-22;400;395;visuel;VIS-08;mineur;5;400;matière;Lot matière non conforme;CMD-304
+Forge Industrie;2024-05-10;2024-05-12;350;345;fonctionnel;FUNC-12;critique;8;350;changement process;Nouveau procédé non validé;CMD-305

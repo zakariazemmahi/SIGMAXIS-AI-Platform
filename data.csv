@@ -1,0 +1,201 @@
+supplier,planned_date,actual_date,qty_planned,qty_delivered,defect_type,defect_code,severity,qty_defective,qty_inspected,cause_category,cause_text,component,design_version,order_reference,detection_method
+Nexus Manufacturing,2025-07-17,2025-07-19,745,542,,,,,,,,Brake Pad Set,v1.2,ORD-1001,
+TechFlow Industries,2025-09-18,2025-09-15,534,534,,,,,,,,Brake Pad Set,v1.4,ORD-1002,
+TechFlow Industries,2026-04-21,2026-04-17,901,901,,,,,,,,Transmission Housing,v1.3,ORD-1003,
+Acme Corp,2026-02-24,2026-02-19,863,863,,,,,,,,Transmission Housing,v1.4,ORD-1004,
+Acme Corp,2026-03-16,2026-03-12,846,846,Assembly Error,ERR-167,major,7,846,design_flaw,Detected issue during design flaw,Chassis Frame,v1.2,ORD-1005,Final Inspection
+Global Parts Ltd,2025-07-24,2025-07-19,321,321,,,,,,,,Engine Block,v1.1,ORD-1006,
+Global Parts Ltd,2026-02-17,2026-02-12,430,314,,,,,,,,Brake Pad Set,v1.5,ORD-1007,
+Stark Components,2026-03-11,2026-03-10,779,779,,,,,,,,Transmission Housing,v1.2,ORD-1008,
+Nexus Manufacturing,2025-11-16,2025-11-13,298,298,,,,,,,,Fuel Injector,v1.1,ORD-1009,
+TechFlow Industries,2026-04-09,2026-04-04,403,263,,,,,,,,Chassis Frame,v1.1,ORD-1010,
+Acme Corp,2026-01-18,2026-01-18,591,591,,,,,,,,Engine Block,v1.1,ORD-1011,
+Stark Components,2026-03-12,2026-03-09,142,142,Material Property,ERR-512,minor,4,142,operator_error,Detected issue during operator error,Fuel Injector,v1.0,ORD-1012,Final Inspection
+Acme Corp,2025-10-22,2025-10-21,497,497,,,,,,,,Transmission Housing,v1.5,ORD-1013,
+Acme Corp,2026-01-27,2026-01-27,979,979,,,,,,,,Fuel Injector,v1.1,ORD-1014,
+Acme Corp,2026-03-08,2026-03-04,399,335,,,,,,,,Engine Block,v1.4,ORD-1015,
+Global Parts Ltd,2026-02-10,2026-02-05,377,377,,,,,,,,Fuel Injector,v1.5,ORD-1016,
+Nexus Manufacturing,2025-12-23,2026-01-06,725,725,Material Property,ERR-814,minor,30,725,material_defect,Detected issue during material defect,Fuel Injector,v1.3,ORD-1017,Final Inspection
+TechFlow Industries,2026-04-03,2026-04-03,159,159,,,,,,,,Transmission Housing,v1.4,ORD-1018,
+TechFlow Industries,2026-01-19,2026-01-14,367,367,,,,,,,,Chassis Frame,v1.4,ORD-1019,
+Nexus Manufacturing,2026-03-20,2026-03-15,253,253,,,,,,,,Brake Pad Set,v1.0,ORD-1020,
+Global Parts Ltd,2025-11-05,2025-11-12,974,974,,,,,,,,Fuel Injector,v1.3,ORD-1021,
+TechFlow Industries,2026-01-24,2026-01-20,555,555,,,,,,,,Engine Block,v1.3,ORD-1022,
+Global Parts Ltd,2026-01-31,2026-02-07,331,331,,,,,,,,Chassis Frame,v1.2,ORD-1023,
+Acme Corp,2025-10-27,2025-10-26,365,365,,,,,,,,Engine Block,v1.5,ORD-1024,
+Acme Corp,2026-05-09,2026-05-04,447,447,,,,,,,,Brake Pad Set,v1.4,ORD-1025,
+TechFlow Industries,2025-09-05,2025-09-01,514,514,,,,,,,,Transmission Housing,v1.2,ORD-1026,
+Stark Components,2025-12-08,2025-12-03,340,340,Surface Finish,ERR-299,minor,12,340,design_flaw,Detected issue during design flaw,Engine Block,v1.3,ORD-1027,Final Inspection
+Acme Corp,2025-12-19,2025-12-18,656,656,Surface Finish,ERR-718,minor,4,656,operator_error,Detected issue during operator error,Engine Block,v1.2,ORD-1028,Final Inspection
+Acme Corp,2026-06-10,2026-06-09,619,619,Material Property,ERR-876,minor,9,619,operator_error,Detected issue during operator error,Engine Block,v1.5,ORD-1029,Final Inspection
+Stark Components,2025-12-18,2025-12-18,712,712,,,,,,,,Chassis Frame,v1.5,ORD-1030,
+Nexus Manufacturing,2026-03-06,2026-03-04,104,104,,,,,,,,Engine Block,v1.1,ORD-1031,
+Acme Corp,2025-07-30,2025-08-12,692,692,,,,,,,,Transmission Housing,v1.2,ORD-1032,
+TechFlow Industries,2026-03-01,2026-03-14,129,129,,,,,,,,Engine Block,v1.3,ORD-1033,
+TechFlow Industries,2026-01-31,2026-01-28,480,480,,,,,,,,Fuel Injector,v1.4,ORD-1034,
+Stark Components,2026-05-03,2026-05-03,736,736,,,,,,,,Fuel Injector,v1.4,ORD-1035,
+TechFlow Industries,2026-01-19,2026-01-17,517,517,,,,,,,,Chassis Frame,v1.5,ORD-1036,
+Acme Corp,2026-05-14,2026-05-11,368,368,Dimensional,ERR-677,minor,12,368,machine_calibration,Detected issue during machine calibration,Transmission Housing,v1.4,ORD-1037,Final Inspection
+Global Parts Ltd,2026-03-10,2026-03-10,917,917,,,,,,,,Brake Pad Set,v1.2,ORD-1038,
+TechFlow Industries,2026-04-04,2026-04-02,302,302,Assembly Error,ERR-110,minor,12,302,machine_calibration,Detected issue during machine calibration,Fuel Injector,v1.2,ORD-1039,Final Inspection
+Stark Components,2025-07-22,2025-07-17,585,585,,,,,,,,Engine Block,v1.4,ORD-1040,
+Acme Corp,2026-06-06,2026-06-02,377,377,,,,,,,,Fuel Injector,v1.5,ORD-1041,
+Stark Components,2025-09-09,2025-09-10,724,724,,,,,,,,Chassis Frame,v1.4,ORD-1042,
+Global Parts Ltd,2026-03-12,2026-03-08,507,507,,,,,,,,Transmission Housing,v1.4,ORD-1043,
+TechFlow Industries,2026-03-15,2026-03-12,603,603,,,,,,,,Engine Block,v1.1,ORD-1044,
+Global Parts Ltd,2026-06-11,2026-06-11,694,694,,,,,,,,Transmission Housing,v1.5,ORD-1045,
+Nexus Manufacturing,2025-06-28,2025-07-05,118,118,,,,,,,,Engine Block,v1.4,ORD-1046,
+TechFlow Industries,2025-12-23,2025-12-28,555,555,,,,,,,,Brake Pad Set,v1.5,ORD-1047,
+Nexus Manufacturing,2026-05-06,2026-05-01,170,170,,,,,,,,Transmission Housing,v1.4,ORD-1048,
+TechFlow Industries,2025-08-08,2025-08-20,252,191,,,,,,,,Chassis Frame,v1.3,ORD-1049,
+TechFlow Industries,2026-03-26,2026-04-07,199,199,,,,,,,,Transmission Housing,v1.2,ORD-1050,
+TechFlow Industries,2025-08-27,2025-08-22,125,125,Assembly Error,ERR-953,minor,1,125,tool_wear,Detected issue during tool wear,Engine Block,v1.3,ORD-1051,Final Inspection
+Nexus Manufacturing,2025-12-28,2025-12-29,511,511,,,,,,,,Chassis Frame,v1.3,ORD-1052,
+Acme Corp,2025-10-07,2025-10-07,423,423,Dimensional,ERR-475,minor,19,423,operator_error,Detected issue during operator error,Brake Pad Set,v1.1,ORD-1053,Final Inspection
+Acme Corp,2026-04-19,2026-04-19,898,898,,,,,,,,Engine Block,v1.4,ORD-1054,
+Nexus Manufacturing,2025-09-04,2025-09-01,268,268,,,,,,,,Engine Block,v1.0,ORD-1055,
+Global Parts Ltd,2025-07-26,2025-07-25,211,211,,,,,,,,Fuel Injector,v1.1,ORD-1056,
+Acme Corp,2026-05-05,2026-05-02,411,411,,,,,,,,Chassis Frame,v1.1,ORD-1057,
+Global Parts Ltd,2026-02-06,2026-02-06,793,793,Surface Finish,ERR-182,major,16,793,operator_error,Detected issue during operator error,Fuel Injector,v1.3,ORD-1058,Final Inspection
+Nexus Manufacturing,2025-06-28,2025-07-10,886,886,,,,,,,,Transmission Housing,v1.0,ORD-1059,
+Acme Corp,2026-03-11,2026-03-08,247,247,,,,,,,,Chassis Frame,v1.1,ORD-1060,
+Global Parts Ltd,2025-07-23,2025-07-23,733,733,,,,,,,,Chassis Frame,v1.4,ORD-1061,
+Nexus Manufacturing,2025-10-26,2025-10-21,322,322,Material Property,ERR-420,minor,12,322,design_flaw,Detected issue during design flaw,Brake Pad Set,v1.4,ORD-1062,Final Inspection
+Acme Corp,2026-03-02,2026-02-25,930,507,,,,,,,,Fuel Injector,v1.5,ORD-1063,
+Global Parts Ltd,2025-10-14,2025-10-09,399,399,,,,,,,,Chassis Frame,v1.3,ORD-1064,
+TechFlow Industries,2025-08-26,2025-09-04,498,498,,,,,,,,Fuel Injector,v1.0,ORD-1065,
+Global Parts Ltd,2025-09-28,2025-09-26,458,458,,,,,,,,Brake Pad Set,v1.1,ORD-1066,
+Nexus Manufacturing,2026-01-12,2026-01-09,214,172,,,,,,,,Brake Pad Set,v1.2,ORD-1067,
+Stark Components,2026-05-03,2026-04-29,817,817,,,,,,,,Brake Pad Set,v1.1,ORD-1068,
+Acme Corp,2025-11-19,2025-11-19,439,439,,,,,,,,Fuel Injector,v1.1,ORD-1069,
+Global Parts Ltd,2025-11-29,2025-11-26,459,459,,,,,,,,Brake Pad Set,v1.4,ORD-1070,
+TechFlow Industries,2026-04-15,2026-04-12,638,638,Surface Finish,ERR-615,major,24,638,design_flaw,Detected issue during design flaw,Brake Pad Set,v1.5,ORD-1071,Final Inspection
+Acme Corp,2026-06-03,2026-06-03,774,774,,,,,,,,Chassis Frame,v1.3,ORD-1072,
+TechFlow Industries,2025-08-06,2025-08-20,933,933,Surface Finish,ERR-626,minor,38,933,operator_error,Detected issue during operator error,Chassis Frame,v1.2,ORD-1073,Final Inspection
+TechFlow Industries,2026-01-27,2026-02-07,126,126,,,,,,,,Chassis Frame,v1.3,ORD-1074,
+Nexus Manufacturing,2026-03-04,2026-02-27,666,666,,,,,,,,Engine Block,v1.4,ORD-1075,
+Nexus Manufacturing,2026-04-30,2026-04-26,868,868,,,,,,,,Chassis Frame,v1.3,ORD-1076,
+Acme Corp,2025-12-17,2025-12-14,879,879,Surface Finish,ERR-388,critical,28,879,machine_calibration,Detected issue during machine calibration,Fuel Injector,v1.4,ORD-1077,Final Inspection
+Stark Components,2025-07-31,2025-08-13,382,382,,,,,,,,Transmission Housing,v1.2,ORD-1078,
+Nexus Manufacturing,2026-04-26,2026-05-05,165,165,Assembly Error,ERR-429,major,3,165,tool_wear,Detected issue during tool wear,Brake Pad Set,v1.4,ORD-1079,Final Inspection
+Acme Corp,2025-12-20,2025-12-18,606,606,,,,,,,,Brake Pad Set,v1.2,ORD-1080,
+TechFlow Industries,2025-07-20,2025-07-16,538,538,,,,,,,,Brake Pad Set,v1.5,ORD-1081,
+Stark Components,2025-12-07,2025-12-04,900,900,Assembly Error,ERR-543,minor,18,900,operator_error,Detected issue during operator error,Brake Pad Set,v1.1,ORD-1082,Final Inspection
+Global Parts Ltd,2026-02-08,2026-02-05,534,534,,,,,,,,Fuel Injector,v1.3,ORD-1083,
+Nexus Manufacturing,2025-08-25,2025-08-20,919,685,,,,,,,,Fuel Injector,v1.3,ORD-1084,
+Stark Components,2026-05-04,2026-05-02,278,278,Dimensional,ERR-106,minor,2,278,machine_calibration,Detected issue during machine calibration,Engine Block,v1.3,ORD-1085,Final Inspection
+Global Parts Ltd,2026-05-21,2026-05-21,801,801,,,,,,,,Engine Block,v1.4,ORD-1086,
+Nexus Manufacturing,2025-06-23,2025-06-20,473,473,,,,,,,,Fuel Injector,v1.5,ORD-1087,
+TechFlow Industries,2025-08-03,2025-07-29,563,563,,,,,,,,Engine Block,v1.5,ORD-1088,
+Acme Corp,2026-05-26,2026-05-24,155,155,Assembly Error,ERR-901,minor,4,155,operator_error,Detected issue during operator error,Chassis Frame,v1.1,ORD-1089,Final Inspection
+Stark Components,2026-04-11,2026-04-06,480,480,,,,,,,,Fuel Injector,v1.2,ORD-1090,
+Stark Components,2026-02-16,2026-02-15,646,646,Assembly Error,ERR-865,minor,4,646,design_flaw,Detected issue during design flaw,Brake Pad Set,v1.2,ORD-1091,Final Inspection
+TechFlow Industries,2025-11-16,2025-11-11,334,334,,,,,,,,Chassis Frame,v1.3,ORD-1092,
+Global Parts Ltd,2026-05-20,2026-05-26,281,281,,,,,,,,Transmission Housing,v1.4,ORD-1093,
+Stark Components,2025-07-17,2025-07-12,522,396,,,,,,,,Brake Pad Set,v1.4,ORD-1094,
+Acme Corp,2026-05-09,2026-05-08,778,606,Assembly Error,ERR-720,minor,13,606,tool_wear,Detected issue during tool wear,Transmission Housing,v1.0,ORD-1095,Final Inspection
+Stark Components,2025-11-16,2025-11-11,714,387,Material Property,ERR-376,minor,12,387,operator_error,Detected issue during operator error,Brake Pad Set,v1.5,ORD-1096,Final Inspection
+Acme Corp,2025-09-14,2025-09-13,895,895,,,,,,,,Chassis Frame,v1.5,ORD-1097,
+TechFlow Industries,2026-03-09,2026-03-07,751,751,Surface Finish,ERR-541,major,28,751,operator_error,Detected issue during operator error,Fuel Injector,v1.0,ORD-1098,Final Inspection
+Global Parts Ltd,2025-09-17,2025-09-12,588,588,,,,,,,,Chassis Frame,v1.3,ORD-1099,
+Stark Components,2025-07-16,2025-07-27,852,852,,,,,,,,Transmission Housing,v1.3,ORD-1100,
+Global Parts Ltd,2025-07-06,2025-07-05,666,435,,,,,,,,Chassis Frame,v1.4,ORD-1101,
+Nexus Manufacturing,2025-10-14,2025-10-13,128,128,,,,,,,,Transmission Housing,v1.0,ORD-1102,
+Acme Corp,2025-10-08,2025-10-19,422,422,,,,,,,,Engine Block,v1.4,ORD-1103,
+Acme Corp,2025-09-22,2025-09-21,973,973,,,,,,,,Brake Pad Set,v1.4,ORD-1104,
+TechFlow Industries,2025-12-14,2025-12-09,102,102,,,,,,,,Brake Pad Set,v1.2,ORD-1105,
+Acme Corp,2026-01-25,2026-01-24,580,580,,,,,,,,Transmission Housing,v1.3,ORD-1106,
+TechFlow Industries,2025-07-16,2025-07-14,275,275,,,,,,,,Fuel Injector,v1.3,ORD-1107,
+Nexus Manufacturing,2026-05-22,2026-06-05,335,335,,,,,,,,Engine Block,v1.2,ORD-1108,
+Global Parts Ltd,2026-01-25,2026-01-25,688,688,,,,,,,,Brake Pad Set,v1.3,ORD-1109,
+Global Parts Ltd,2026-01-20,2026-01-27,456,456,,,,,,,,Engine Block,v1.2,ORD-1110,
+Nexus Manufacturing,2025-07-19,2025-08-01,991,991,,,,,,,,Brake Pad Set,v1.1,ORD-1111,
+Acme Corp,2025-07-03,2025-07-02,398,398,,,,,,,,Brake Pad Set,v1.2,ORD-1112,
+Nexus Manufacturing,2026-06-13,2026-06-24,928,928,,,,,,,,Fuel Injector,v1.4,ORD-1113,
+Global Parts Ltd,2026-01-19,2026-01-15,189,189,,,,,,,,Engine Block,v1.4,ORD-1114,
+Nexus Manufacturing,2025-08-13,2025-08-26,925,716,,,,,,,,Fuel Injector,v1.3,ORD-1115,
+Acme Corp,2025-09-17,2025-09-17,792,792,,,,,,,,Transmission Housing,v1.4,ORD-1116,
+TechFlow Industries,2025-06-29,2025-06-26,746,746,Surface Finish,ERR-100,minor,5,746,operator_error,Detected issue during operator error,Transmission Housing,v1.1,ORD-1117,Final Inspection
+TechFlow Industries,2025-12-25,2025-12-20,349,349,,,,,,,,Brake Pad Set,v1.4,ORD-1118,
+TechFlow Industries,2026-05-16,2026-05-14,481,481,Dimensional,ERR-158,minor,8,481,material_defect,Detected issue during material defect,Fuel Injector,v1.1,ORD-1119,Final Inspection
+Nexus Manufacturing,2025-08-02,2025-08-01,737,737,,,,,,,,Transmission Housing,v1.2,ORD-1120,
+Global Parts Ltd,2025-08-17,2025-08-16,784,784,,,,,,,,Chassis Frame,v1.5,ORD-1121,
+TechFlow Industries,2025-06-24,2025-06-19,606,606,,,,,,,,Brake Pad Set,v1.1,ORD-1122,
+Nexus Manufacturing,2026-05-06,2026-05-02,731,731,Material Property,ERR-290,minor,29,731,material_defect,Detected issue during material defect,Brake Pad Set,v1.1,ORD-1123,Final Inspection
+Acme Corp,2025-12-13,2025-12-10,290,290,,,,,,,,Brake Pad Set,v1.2,ORD-1124,
+Acme Corp,2025-10-06,2025-10-02,155,155,,,,,,,,Engine Block,v1.0,ORD-1125,
+Global Parts Ltd,2025-12-09,2025-12-05,371,371,Surface Finish,ERR-486,minor,5,371,material_defect,Detected issue during material defect,Transmission Housing,v1.2,ORD-1126,Final Inspection
+Stark Components,2026-01-31,2026-01-27,154,154,,,,,,,,Transmission Housing,v1.3,ORD-1127,
+Nexus Manufacturing,2026-05-26,2026-05-21,125,125,,,,,,,,Engine Block,v1.0,ORD-1128,
+Global Parts Ltd,2025-10-15,2025-10-14,666,666,,,,,,,,Engine Block,v1.5,ORD-1129,
+Nexus Manufacturing,2026-02-24,2026-03-09,137,137,,,,,,,,Transmission Housing,v1.0,ORD-1130,
+TechFlow Industries,2026-06-12,2026-06-08,813,813,,,,,,,,Engine Block,v1.3,ORD-1131,
+TechFlow Industries,2026-04-23,2026-04-20,150,150,,,,,,,,Fuel Injector,v1.5,ORD-1132,
+TechFlow Industries,2026-04-06,2026-04-02,973,973,,,,,,,,Brake Pad Set,v1.3,ORD-1133,
+TechFlow Industries,2025-11-02,2025-11-03,904,904,,,,,,,,Engine Block,v1.2,ORD-1134,
+Acme Corp,2026-03-03,2026-03-13,773,773,,,,,,,,Engine Block,v1.1,ORD-1135,
+Stark Components,2026-03-15,2026-03-11,941,941,Dimensional,ERR-221,minor,26,941,design_flaw,Detected issue during design flaw,Transmission Housing,v1.4,ORD-1136,Final Inspection
+TechFlow Industries,2026-05-31,2026-05-28,757,757,,,,,,,,Fuel Injector,v1.5,ORD-1137,
+Global Parts Ltd,2026-02-16,2026-02-12,314,314,Dimensional,ERR-870,major,2,314,material_defect,Detected issue during material defect,Transmission Housing,v1.2,ORD-1138,Final Inspection
+Global Parts Ltd,2026-05-08,2026-05-07,746,389,,,,,,,,Engine Block,v1.1,ORD-1139,
+Global Parts Ltd,2026-02-01,2026-02-03,425,425,,,,,,,,Chassis Frame,v1.0,ORD-1140,
+TechFlow Industries,2025-12-26,2025-12-21,386,386,Assembly Error,ERR-521,minor,19,386,material_defect,Detected issue during material defect,Brake Pad Set,v1.2,ORD-1141,Final Inspection
+Nexus Manufacturing,2026-05-31,2026-05-29,586,586,,,,,,,,Chassis Frame,v1.5,ORD-1142,
+Stark Components,2025-09-16,2025-09-14,988,988,,,,,,,,Engine Block,v1.5,ORD-1143,
+Global Parts Ltd,2026-05-24,2026-05-22,608,608,Surface Finish,ERR-272,minor,18,608,design_flaw,Detected issue during design flaw,Brake Pad Set,v1.0,ORD-1144,Final Inspection
+Stark Components,2026-01-08,2026-01-07,560,560,Assembly Error,ERR-197,major,19,560,tool_wear,Detected issue during tool wear,Engine Block,v1.1,ORD-1145,Final Inspection
+Acme Corp,2026-06-03,2026-06-01,508,508,,,,,,,,Transmission Housing,v1.5,ORD-1146,
+Stark Components,2025-11-02,2025-11-02,314,314,,,,,,,,Brake Pad Set,v1.3,ORD-1147,
+Global Parts Ltd,2026-02-19,2026-02-17,645,481,,,,,,,,Transmission Housing,v1.2,ORD-1148,
+TechFlow Industries,2026-02-08,2026-02-04,724,543,Material Property,ERR-420,major,14,543,machine_calibration,Detected issue during machine calibration,Brake Pad Set,v1.2,ORD-1149,Final Inspection
+Global Parts Ltd,2026-03-05,2026-03-18,156,86,,,,,,,,Transmission Housing,v1.0,ORD-1150,
+Nexus Manufacturing,2025-10-05,2025-10-05,602,602,Material Property,ERR-654,major,2,602,operator_error,Detected issue during operator error,Brake Pad Set,v1.0,ORD-1151,Final Inspection
+Acme Corp,2025-06-20,2025-06-19,498,498,Assembly Error,ERR-380,minor,21,498,operator_error,Detected issue during operator error,Brake Pad Set,v1.5,ORD-1152,Final Inspection
+Stark Components,2025-08-05,2025-07-31,584,584,Dimensional,ERR-972,minor,2,584,operator_error,Detected issue during operator error,Fuel Injector,v1.3,ORD-1153,Final Inspection
+Stark Components,2025-09-03,2025-09-03,579,579,Material Property,ERR-749,major,6,579,design_flaw,Detected issue during design flaw,Fuel Injector,v1.0,ORD-1154,Final Inspection
+Global Parts Ltd,2025-08-10,2025-08-08,139,139,Material Property,ERR-817,minor,2,139,operator_error,Detected issue during operator error,Fuel Injector,v1.0,ORD-1155,Final Inspection
+Stark Components,2025-09-22,2025-09-17,236,205,Dimensional,ERR-948,minor,6,205,tool_wear,Detected issue during tool wear,Fuel Injector,v1.2,ORD-1156,Final Inspection
+Nexus Manufacturing,2026-04-04,2026-04-10,937,937,Assembly Error,ERR-678,minor,6,937,tool_wear,Detected issue during tool wear,Chassis Frame,v1.1,ORD-1157,Final Inspection
+Acme Corp,2025-12-16,2025-12-13,337,337,,,,,,,,Transmission Housing,v1.0,ORD-1158,
+Nexus Manufacturing,2025-10-26,2025-11-05,978,978,,,,,,,,Chassis Frame,v1.4,ORD-1159,
+Global Parts Ltd,2026-01-12,2026-01-07,293,293,,,,,,,,Fuel Injector,v1.5,ORD-1160,
+Nexus Manufacturing,2025-11-09,2025-11-04,388,388,,,,,,,,Transmission Housing,v1.0,ORD-1161,
+Stark Components,2025-12-06,2025-12-01,272,272,,,,,,,,Fuel Injector,v1.1,ORD-1162,
+Acme Corp,2026-02-20,2026-02-19,118,118,Assembly Error,ERR-753,minor,2,118,material_defect,Detected issue during material defect,Fuel Injector,v1.3,ORD-1163,Final Inspection
+Nexus Manufacturing,2025-06-27,2025-06-26,352,352,Assembly Error,ERR-164,major,14,352,operator_error,Detected issue during operator error,Fuel Injector,v1.3,ORD-1164,Final Inspection
+Nexus Manufacturing,2026-01-16,2026-01-14,463,463,,,,,,,,Brake Pad Set,v1.5,ORD-1165,
+Global Parts Ltd,2025-11-15,2025-11-15,703,703,,,,,,,,Transmission Housing,v1.2,ORD-1166,
+Global Parts Ltd,2026-05-09,2026-05-24,901,901,Surface Finish,ERR-886,major,31,901,tool_wear,Detected issue during tool wear,Engine Block,v1.4,ORD-1167,Final Inspection
+Acme Corp,2026-05-25,2026-05-23,440,440,Material Property,ERR-905,major,16,440,machine_calibration,Detected issue during machine calibration,Engine Block,v1.2,ORD-1168,Final Inspection
+Nexus Manufacturing,2025-11-10,2025-11-08,220,220,,,,,,,,Transmission Housing,v1.2,ORD-1169,
+Global Parts Ltd,2026-03-04,2026-03-03,752,752,Material Property,ERR-952,minor,13,752,tool_wear,Detected issue during tool wear,Chassis Frame,v1.0,ORD-1170,Final Inspection
+Nexus Manufacturing,2025-07-15,2025-07-13,510,510,Assembly Error,ERR-349,minor,5,510,tool_wear,Detected issue during tool wear,Fuel Injector,v1.3,ORD-1171,Final Inspection
+Stark Components,2025-08-15,2025-08-13,640,640,,,,,,,,Fuel Injector,v1.5,ORD-1172,
+Stark Components,2025-10-03,2025-10-04,586,586,,,,,,,,Chassis Frame,v1.5,ORD-1173,
+TechFlow Industries,2026-02-26,2026-03-05,515,515,Material Property,ERR-748,minor,9,515,machine_calibration,Detected issue during machine calibration,Brake Pad Set,v1.2,ORD-1174,Final Inspection
+Acme Corp,2025-09-23,2025-09-22,754,554,,,,,,,,Fuel Injector,v1.5,ORD-1175,
+Nexus Manufacturing,2025-07-06,2025-07-09,749,749,,,,,,,,Brake Pad Set,v1.3,ORD-1176,
+Acme Corp,2026-05-16,2026-05-12,502,338,,,,,,,,Fuel Injector,v1.1,ORD-1177,
+Stark Components,2026-05-25,2026-05-24,754,754,Assembly Error,ERR-449,minor,10,754,tool_wear,Detected issue during tool wear,Fuel Injector,v1.0,ORD-1178,Final Inspection
+Acme Corp,2026-05-20,2026-05-31,699,699,,,,,,,,Chassis Frame,v1.1,ORD-1179,
+Acme Corp,2025-12-14,2025-12-27,357,357,,,,,,,,Engine Block,v1.5,ORD-1180,
+TechFlow Industries,2025-06-24,2025-07-09,789,789,,,,,,,,Engine Block,v1.1,ORD-1181,
+Stark Components,2025-07-11,2025-07-10,504,504,,,,,,,,Brake Pad Set,v1.5,ORD-1182,
+Stark Components,2025-12-31,2025-12-27,674,674,Surface Finish,ERR-203,minor,8,674,tool_wear,Detected issue during tool wear,Engine Block,v1.5,ORD-1183,Final Inspection
+Nexus Manufacturing,2025-07-04,2025-07-01,311,311,,,,,,,,Brake Pad Set,v1.5,ORD-1184,
+Global Parts Ltd,2026-04-22,2026-04-22,505,505,,,,,,,,Transmission Housing,v1.2,ORD-1185,
+Nexus Manufacturing,2025-10-03,2025-10-03,949,949,,,,,,,,Engine Block,v1.3,ORD-1186,
+Nexus Manufacturing,2026-05-25,2026-05-24,191,191,,,,,,,,Transmission Housing,v1.1,ORD-1187,
+Acme Corp,2025-10-15,2025-10-13,298,298,,,,,,,,Transmission Housing,v1.0,ORD-1188,
+TechFlow Industries,2025-06-24,2025-06-26,473,473,,,,,,,,Engine Block,v1.1,ORD-1189,
+Global Parts Ltd,2025-11-13,2025-11-24,230,230,,,,,,,,Engine Block,v1.4,ORD-1190,
+TechFlow Industries,2025-08-24,2025-08-20,328,328,,,,,,,,Transmission Housing,v1.1,ORD-1191,
+TechFlow Industries,2026-01-16,2026-01-14,847,847,,,,,,,,Fuel Injector,v1.0,ORD-1192,
+Stark Components,2025-11-05,2025-11-06,883,883,Dimensional,ERR-866,major,23,883,machine_calibration,Detected issue during machine calibration,Brake Pad Set,v1.4,ORD-1193,Final Inspection
+Nexus Manufacturing,2026-02-18,2026-02-16,508,508,Surface Finish,ERR-366,major,4,508,operator_error,Detected issue during operator error,Brake Pad Set,v1.1,ORD-1194,Final Inspection
+Global Parts Ltd,2025-08-13,2025-08-24,470,470,Dimensional,ERR-276,minor,16,470,tool_wear,Detected issue during tool wear,Engine Block,v1.2,ORD-1195,Final Inspection
+Acme Corp,2026-02-14,2026-02-09,669,669,Surface Finish,ERR-967,minor,26,669,operator_error,Detected issue during operator error,Fuel Injector,v1.2,ORD-1196,Final Inspection
+Acme Corp,2026-03-03,2026-03-01,305,305,,,,,,,,Transmission Housing,v1.3,ORD-1197,
+Nexus Manufacturing,2026-03-03,2026-02-26,360,360,,,,,,,,Engine Block,v1.3,ORD-1198,
+Global Parts Ltd,2026-02-23,2026-02-21,459,459,Material Property,ERR-810,minor,18,459,material_defect,Detected issue during material defect,Fuel Injector,v1.0,ORD-1199,Final Inspection
+Acme Corp,2025-11-22,2025-11-26,414,414,,,,,,,,Brake Pad Set,v1.3,ORD-1200,

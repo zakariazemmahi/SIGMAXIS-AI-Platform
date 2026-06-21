@@ -194,14 +194,18 @@ class UserRole(str, Enum):
     User roles for the application.
     
     Values:
-    - USER: Standard user with full access to their own data only
-    - ADMIN: Global administrator with read-only access to all data + user management
+    - VIEWER: Read-only dashboard access (was USER)
+    - ANALYST: Read + create actions, view predictions, import data
+    - ADMIN: Global administrator with full access + user management
     
     Note: Role is stored in user_roles table, NOT in Supabase auth metadata.
     This ensures role cannot be modified by client-side requests.
     """
-    USER = "user"
+    VIEWER = "viewer"
+    ANALYST = "analyst"
     ADMIN = "admin"
+    # Keep USER as alias for backward compatibility
+    USER = "user"
 
 
 class AdminLevel(str, Enum):

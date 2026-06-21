@@ -64,7 +64,7 @@ class WorkspaceCreate(BaseModel):
     """Schema for creating a new workspace"""
     name: str = Field(..., min_length=1, max_length=200)
     description: Optional[str] = None
-    data_type: DataTypeCase = DataTypeCase.CASE_A
+    data_type: DataTypeCase = DataTypeCase.SIGMAXIS
 
 
 class WorkspaceUpdate(BaseModel):
@@ -111,7 +111,7 @@ class FormulaValidationRequest(BaseModel):
 
 class ModelSelectionUpdate(BaseModel):
     """Schema for updating model selection"""
-    selected_model: str = Field(..., pattern="^(moving_average|linear_regression|exponential|combined)$")
+    selected_model: str = Field(..., pattern="^(moving_average|linear_regression|exponential|random_forest|xgboost|combined)$")
     parameters: Optional[Dict[str, Any]] = None
 
 
@@ -170,7 +170,19 @@ CASE_C_SCHEMA = {
 
 def get_schema_for_case(data_type: DataTypeCase) -> Dict:
     """Returns the validation schema for a given data type case"""
+    # V2 SIGMAXIS schema — colonnes normalises
+    SIGMAXIS_SCHEMA = {
+        "required": ["supplier_name"],
+        "optional": ["planned_date", "actual_date", "qty_planned", "qty_delivered",
+                     "delay_days", "defect_type", "qty_defective", "qty_inspected", "severity"],
+        "types": {"supplier_name": "string"},
+        "case_type": "sigmaxis_v2",
+        "description": "Format SIGMAXIS V2 — auto-detection 76 alias colonnes"
+    }
     schemas = {
+        DataTypeCase.SIGMAXIS:      SIGMAXIS_SCHEMA,
+        DataTypeCase.DELIVERY_ONLY: SIGMAXIS_SCHEMA,
+        DataTypeCase.QUALITY_ONLY:  SIGMAXIS_SCHEMA,
         DataTypeCase.CASE_A: CASE_A_SCHEMA,
         DataTypeCase.CASE_B: CASE_B_SCHEMA,
         DataTypeCase.CASE_C: CASE_C_SCHEMA
@@ -183,6 +195,10 @@ def validate_csv_for_case(df: pd.DataFrame, data_type: DataTypeCase) -> List[str
     Validates a DataFrame against the schema for a specific data type case.
     Returns list of error messages (empty if valid).
     """
+    # V2 SIGMAXIS types — pas de validation stricte des colonnes (auto-detection)
+    if data_type in [DataTypeCase.SIGMAXIS, DataTypeCase.DELIVERY_ONLY, DataTypeCase.QUALITY_ONLY]:
+        return []  # La validation se fait dans data_quality_service
+
     errors = []
     schema = get_schema_for_case(data_type)
     
@@ -233,8 +249,36 @@ def process_csv_for_case(df: pd.DataFrame, data_type: DataTypeCase) -> pd.DataFr
     Case C (Mixed): Uses both delay and defects data
     """
     processed_df = df.copy()
-    
-    if data_type == DataTypeCase.CASE_A:
+
+    # ── V2 SIGMAXIS : normalisation flexible ──────────────────
+    if data_type in [DataTypeCase.SIGMAXIS, DataTypeCase.DELIVERY_ONLY, DataTypeCase.QUALITY_ONLY]:
+        # Mapper les alias courants vers les colonnes canoniques
+        alias_map = {
+            'fournisseur': 'supplier', 'supplier_name': 'supplier', 'nom_frs': 'supplier',
+            'planned_date': 'date_promised', 'date_prevue': 'date_promised', 'date_planned': 'date_promised',
+            'actual_date': 'date_delivered', 'date_reelle': 'date_delivered', 'date_livraison': 'date_delivered',
+            'delay_days': 'delay', 'jours_retard': 'delay', 'retard': 'delay',
+            'qty_defective': 'defects', 'nb_defauts': 'defects', 'defect_count': 'defects',
+        }
+        processed_df = processed_df.rename(columns={k: v for k, v in alias_map.items() if k in processed_df.columns})
+        # Assurer la colonne supplier
+        if 'supplier' not in processed_df.columns and len(processed_df.columns) > 0:
+            processed_df['supplier'] = 'Fournisseur Inconnu'
+        # Calculer delay si dates presentes
+        if 'date_promised' in processed_df.columns and 'date_delivered' in processed_df.columns:
+            processed_df['date_promised'] = pd.to_datetime(processed_df['date_promised'], errors='coerce').dt.tz_localize(None)
+            processed_df['date_delivered'] = pd.to_datetime(processed_df['date_delivered'], errors='coerce').dt.tz_localize(None)
+            if 'delay' not in processed_df.columns:
+                processed_df['delay'] = (processed_df['date_delivered'] - processed_df['date_promised']).dt.days
+                processed_df['delay'] = processed_df['delay'].apply(lambda x: max(x, 0) if pd.notna(x) else 0)
+        if 'defects' not in processed_df.columns:
+            processed_df['defects'] = 0.0
+        if 'delay' not in processed_df.columns:
+            processed_df['delay'] = 0
+        processed_df['supplier'] = processed_df['supplier'].astype(str).str.strip()
+        return processed_df
+
+    # ── V1 Legacy ─────────────────────────────────────────────
         # ========================================
         # CASE A: DELAY ONLY
         # Accepts: supplier, date_promised, date_delivered
@@ -463,9 +507,12 @@ async def get_global_dashboard(
         
         # Case label mapping
         case_labels = {
-            "delays": "Case A - Retards",
-            "late_days": "Case B - Défauts",
-            "mixed": "Case C - Mixte"
+            "sigmaxis":      "SIGMAXIS V2",
+            "delivery_only": "Livraisons V2",
+            "quality_only":  "Qualite V2",
+            "delays":        "Case A - Retards",
+            "late_days":     "Case B - Defauts",
+            "mixed":         "Case C - Mixte"
         }
         
         workspace_summaries.append({
@@ -1233,6 +1280,18 @@ async def list_available_models(workspace_id: uuid.UUID, db: Session = Depends(g
                 ]
             },
             {
+                "id": "random_forest",
+                "name": "Random Forest",
+                "description": "Forêt aléatoire pour capturer les non-linéarités",
+                "parameters": []
+            },
+            {
+                "id": "xgboost",
+                "name": "XGBoost",
+                "description": "Modèle performant de Gradient Boosting",
+                "parameters": []
+            },
+            {
                 "id": "combined",
                 "name": "Modèle Combiné (Recommandé)",
                 "description": "Combine les 3 méthodes pour une prédiction plus robuste",
@@ -1780,6 +1839,8 @@ def calculate_case_specific_predictions(
         prediction_moyenne_mobile,
         prediction_regression_lineaire,
         prediction_lissage_exponentiel,
+        prediction_random_forest,
+        prediction_xgboost,
         check_prediction_data_quality
     )
     
@@ -1830,13 +1891,19 @@ def calculate_case_specific_predictions(
                 result = prediction_regression_lineaire(values)
             elif selected_model == "exponential":
                 result = prediction_lissage_exponentiel(values, alpha)
+            elif selected_model == "random_forest":
+                result = prediction_random_forest(values)
+            elif selected_model == "xgboost":
+                result = prediction_xgboost(values)
             elif selected_model == "combined":
-                # Calculate all three and average
+                # Calculate all and average
                 ma = prediction_moyenne_mobile(values, fenetre)
                 lr = prediction_regression_lineaire(values)
                 exp = prediction_lissage_exponentiel(values, alpha)
+                rf = prediction_random_forest(values)
+                xgb = prediction_xgboost(values)
                 
-                valid_preds = [p for p in [ma, lr, exp] if p is not None]
+                valid_preds = [p for p in [ma, lr, exp, rf, xgb] if p is not None]
                 if valid_preds:
                     result = sum(valid_preds) / len(valid_preds)
                 else:
@@ -1889,7 +1956,6 @@ def calculate_case_specific_predictions(
         predictions.append(pred)
     
     return predictions
-    # (function body removed, see new implementation above)
 
 
 @router.get("/{workspace_id}/analysis/dashboard")
@@ -2155,7 +2221,7 @@ async def get_multi_model_predictions(
         alpha = model_sel.parameters.get("alpha", 0.3)
     
     # Determine which models to run
-    available_models = ["moving_average", "linear_regression", "exponential", "combined"]
+    available_models = ["moving_average", "linear_regression", "exponential", "random_forest", "xgboost", "combined"]
     if models == "all":
         selected_models = available_models
     else:
@@ -2171,7 +2237,9 @@ async def get_multi_model_predictions(
     from backend.mon_analyse import (
         prediction_moyenne_mobile,
         prediction_regression_lineaire,
-        prediction_lissage_exponentiel
+        prediction_lissage_exponentiel,
+        prediction_random_forest,
+        prediction_xgboost
     )
     
     results = []
@@ -2224,6 +2292,28 @@ async def get_multi_model_predictions(
                 "parameters": {"alpha": alpha}
             }
         
+        # Random Forest
+        if "random_forest" in selected_models:
+            rf_delay = prediction_random_forest(delays)
+            rf_defect = prediction_random_forest(defects * 100)
+            supplier_result["predictions"]["random_forest"] = {
+                "delay": round(rf_delay, 1) if rf_delay is not None else None,
+                "defect": round(rf_defect, 2) if rf_defect is not None else None,
+                "name": "Random Forest",
+                "parameters": {}
+            }
+        
+        # XGBoost
+        if "xgboost" in selected_models:
+            xgb_delay = prediction_xgboost(delays)
+            xgb_defect = prediction_xgboost(defects * 100)
+            supplier_result["predictions"]["xgboost"] = {
+                "delay": round(xgb_delay, 1) if xgb_delay is not None else None,
+                "defect": round(xgb_defect, 2) if xgb_defect is not None else None,
+                "name": "XGBoost",
+                "parameters": {}
+            }
+        
         # Combined (average of all methods)
         if "combined" in selected_models:
             all_delays = []
@@ -2232,15 +2322,16 @@ async def get_multi_model_predictions(
             ma_d = prediction_moyenne_mobile(delays, fenetre)
             lr_d = prediction_regression_lineaire(delays)
             exp_d = prediction_lissage_exponentiel(delays, alpha)
+            rf_d = prediction_random_forest(delays)
+            xgb_d = prediction_xgboost(delays)
             
             ma_def = prediction_moyenne_mobile(defects * 100, fenetre)
             lr_def = prediction_regression_lineaire(defects * 100)
             exp_def = prediction_lissage_exponentiel(defects * 100, alpha)
-            
-            for v in [ma_d, lr_d, exp_d]:
+            for v in [ma_d, lr_d, exp_d, rf_d, xgb_d]:
                 if v is not None:
                     all_delays.append(v)
-            for v in [ma_def, lr_def, exp_def]:
+            for v in [ma_def, lr_def, exp_def, rf_def, xgb_def]:
                 if v is not None:
                     all_defects.append(v)
             
@@ -2371,6 +2462,24 @@ async def export_to_excel(
                 kpi_rows = [{"Indicateur": k, "Valeur": v, "Unité": _get_kpi_unit(k)} for k, v in kpis.items()]
                 kpi_df = pd.DataFrame(kpi_rows)
                 kpi_df.to_excel(writer, sheet_name='KPIs Dashboard', index=False)
+                
+                # NOUVEAU: Sheet KPIs Globaux
+                try:
+                    from backend.services.kpi_engine import get_global_kpi_summary
+                    global_kpis = get_global_kpi_summary(db, workspace_id)
+                    global_rows = [
+                        {"Indicateur": "Fournisseurs Totaux", "Valeur": global_kpis.get("total_suppliers", 0)},
+                        {"Indicateur": "Taux de livraison à temps (OTD)", "Valeur": f"{global_kpis.get('global_delivery', {}).get('on_time_delivery_rate', 0)}%"},
+                        {"Indicateur": "Retard moyen", "Valeur": f"{global_kpis.get('global_delivery', {}).get('average_delay_days', 0)} jours"},
+                        {"Indicateur": "Taux de conformité", "Valeur": f"{global_kpis.get('global_quality', {}).get('conformity_rate', 0)}%"},
+                        {"Indicateur": "PPM (Défauts)", "Valeur": global_kpis.get('global_quality', {}).get('defect_rate_ppm', 0)},
+                        {"Indicateur": "Fournisseurs Classe A", "Valeur": global_kpis.get('abc_summary', {}).get('A', 0)},
+                        {"Indicateur": "Fournisseurs Classe B", "Valeur": global_kpis.get('abc_summary', {}).get('B', 0)},
+                        {"Indicateur": "Fournisseurs Classe C", "Valeur": global_kpis.get('abc_summary', {}).get('C', 0)},
+                    ]
+                    pd.DataFrame(global_rows).to_excel(writer, sheet_name='KPIs Globaux', index=False)
+                except Exception as e:
+                    print(f"Erreur ajout KPIs Globaux Excel: {e}")
             
             # Sheet 4: Supplier Risks
             risques = calculate_case_specific_supplier_risks(df, workspace.data_type)
@@ -2569,6 +2678,13 @@ async def export_report_summary(
             }
         }
         
+        try:
+            from backend.services.kpi_engine import get_global_kpi_summary
+            report["global_kpis"] = get_global_kpi_summary(db, workspace_id)
+        except Exception as e:
+            print(f"Erreur ajout KPIs Globaux Report: {e}")
+            report["global_kpis"] = None
+        
         return report
         
     except HTTPException:
@@ -2641,12 +2757,25 @@ async def list_workspace_suppliers(
             "message": "Aucun fournisseur. Importez des données pour commencer."
         }
     
+    # Fetch all supplier IDs to include in response
+    supplier_id_map = {}
+    try:
+        # Import dynamically to avoid circular imports if any
+        from backend.models import Supplier
+        supplier_names = df['supplier'].unique().tolist()
+        db_suppliers = db.query(Supplier).filter(Supplier.name.in_(supplier_names)).all()
+        supplier_id_map = {s.name: str(s.id) for s in db_suppliers}
+    except Exception as e:
+        print(f"Error fetching supplier IDs: {e}")
+        pass
+
     # Get supplier statistics
     suppliers_data = []
     for supplier_name in df['supplier'].unique():
         supplier_df = df[df['supplier'] == supplier_name]
         
         stats = {
+            "id": supplier_id_map.get(supplier_name),
             "name": supplier_name,
             "order_count": len(supplier_df),
             "first_order": supplier_df['date_promised'].min().strftime("%Y-%m-%d") if 'date_promised' in supplier_df.columns else None,

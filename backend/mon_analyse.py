@@ -12,7 +12,12 @@ from typing import Dict, List, Optional, Any
 from datetime import datetime, timedelta
 from sqlalchemy.orm import Session
 from sklearn.linear_model import LinearRegression
+from sklearn.ensemble import RandomForestRegressor
 from sklearn.preprocessing import StandardScaler
+try:
+    import xgboost as xgb
+except ImportError:
+    xgb = None
 
 from backend.models import Order, Supplier
 
@@ -99,6 +104,39 @@ def prediction_lissage_exponentiel(values: np.ndarray, alpha: float = 0.3) -> Op
         smoothed = alpha * float(values[i]) + (1 - alpha) * smoothed
     
     return max(0.0, smoothed)  # Ensure non-negative
+
+
+def prediction_random_forest(values: np.ndarray) -> Optional[float]:
+    """
+    Random Forest prediction.
+    Trains a basic Random Forest Regressor and predicts the next value.
+    """
+    if values is None or len(values) < 2:
+        return None
+    try:
+        X = np.arange(len(values)).reshape(-1, 1)
+        model = RandomForestRegressor(n_estimators=50, random_state=42)
+        model.fit(X, values)
+        prediction = model.predict([[len(values)]])[0]
+        return max(0.0, float(prediction))
+    except Exception:
+        return None
+
+def prediction_xgboost(values: np.ndarray) -> Optional[float]:
+    """
+    XGBoost prediction.
+    Trains an XGBoost Regressor and predicts the next value.
+    """
+    if values is None or len(values) < 2 or xgb is None:
+        return None
+    try:
+        X = np.arange(len(values)).reshape(-1, 1)
+        model = xgb.XGBRegressor(n_estimators=50, random_state=42, objective='reg:squarederror')
+        model.fit(X, values)
+        prediction = model.predict(np.array([[len(values)]]))[0]
+        return max(0.0, float(prediction))
+    except Exception:
+        return None
 
 
 def check_prediction_data_quality(values: np.ndarray, min_points: int = 5) -> Dict[str, Any]:
